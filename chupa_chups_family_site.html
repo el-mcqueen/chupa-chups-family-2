@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#160d0b">
+  <title>Chupa Chups Family — набор</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto+Mono:wght@400;600;700&display=swap');
+    :root{--bg:#120b0a;--panel:#211311;--red:#c52b22;--gold:#e4b85d;--cream:#f4e8d0;--muted:#b9a493}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;color:var(--cream);font-family:'Roboto Mono',monospace;background:
+      radial-gradient(ellipse at 15% 15%,#4a1712 0,transparent 35%),
+      radial-gradient(ellipse at 85% 85%,#392015 0,transparent 38%),var(--bg);
+      display:grid;place-items:center;padding:22px;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:repeating-linear-gradient(135deg,transparent 0 28px,#d9a64d 29px 30px,transparent 31px 58px)}
+    .wrap{width:min(760px,100%);position:relative}
+    header{text-align:center;margin-bottom:22px}
+    .seal{width:74px;height:74px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;margin:0 auto 12px;color:var(--gold);font:700 26px Oswald;box-shadow:0 0 0 6px #e4b85d18,0 0 28px #e4b85d22}
+    .eyebrow{font-size:10px;letter-spacing:4px;color:var(--gold);text-transform:uppercase}
+    h1{font:700 clamp(30px,7vw,52px)/1 Oswald,sans-serif;letter-spacing:1px;margin:9px 0 7px;text-transform:uppercase}
+    h1 span{color:var(--red)}
+    .sub{font-size:11px;color:var(--muted);letter-spacing:1px}
+    .card{background:linear-gradient(145deg,#2b1714ee,#170e0cee);border:1px solid #8e573d77;border-top:3px solid var(--red);padding:clamp(20px,5vw,38px);box-shadow:0 24px 70px #0009;position:relative}
+    .card:after{content:"CCF • FAMILIA • CCF";position:absolute;right:14px;top:12px;color:#e4b85d33;font:600 10px Oswald;letter-spacing:2px}
+    .topline{display:flex;justify-content:space-between;align-items:center;color:var(--gold);font-size:10px;letter-spacing:1.5px;margin:0 0 12px;text-transform:uppercase}
+    .track{height:5px;background:#ffffff13;margin-bottom:28px;overflow:hidden}
+    .fill{height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .25s}
+    .question{font:600 clamp(23px,5vw,34px)/1.2 Oswald,sans-serif;margin:0 0 22px}
+    .options{display:grid;gap:10px}
+    .option{display:flex;align-items:center;gap:13px;border:1px solid #8e665244;background:#ffffff08;padding:14px 15px;cursor:pointer;transition:.18s;text-align:left;color:var(--cream);font:12px/1.5 'Roboto Mono',monospace;width:100%}
+    .option:hover{border-color:var(--gold);background:#e4b85d12;transform:translateX(3px)}
+    .option.selected{border-color:var(--gold);background:#c18c3424;box-shadow:inset 3px 0 var(--gold)}
+    .letter{width:27px;height:27px;flex:0 0 27px;border:1px solid #b98c4a;color:var(--gold);display:grid;place-items:center;font-weight:700}
+    .option.selected .letter{background:var(--gold);color:#1b100d}
+    .controls{display:flex;justify-content:space-between;gap:12px;margin-top:27px}
+    button{border:0;padding:13px 20px;font:700 11px 'Roboto Mono';letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+    .back{background:transparent;color:var(--muted);border:1px solid #79584b}
+    .next{background:var(--red);color:white;margin-left:auto}
+    .next:disabled{opacity:.35;cursor:not-allowed}
+    .intro{text-align:center}
+    .intro h2,.result h2{font:700 34px Oswald;text-transform:uppercase;margin:4px 0 12px}
+    .intro p,.result p{color:var(--muted);font-size:12px;line-height:1.8}
+    .stamp{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:7px 12px;font-size:10px;letter-spacing:2px;margin:12px 0 18px;transform:rotate(-2deg)}
+    .start{background:var(--gold);color:#1b100d;margin-top:18px}
+    .result{text-align:center}
+    .score{font:700 72px Oswald;color:var(--gold);line-height:1;margin:18px 0 4px}
+    .verdict{font:700 27px Oswald;letter-spacing:2px;margin:12px 0}
+    .accepted{color:#e4b85d}.rejected{color:#e36a5e}
+    .fine{font-size:10px!important;color:#8f796b!important;margin-top:25px}
+    .hidden{display:none!important}
+    footer{text-align:center;color:#8c7061;font-size:9px;letter-spacing:2px;margin-top:18px}
+    @media(max-width:480px){body{padding:14px}.controls button{padding:12px 14px}.card{padding:22px 17px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="seal">CCF</div>
+      <div class="eyebrow">официальный набор • закрытая семья</div>
+      <h1>Chupa Chups <span>Family</span></h1>
+      <div class="sub">УВАЖЕНИЕ НЕ ПРОСЯТ. ЕГО ЗАСЛУЖИВАЮТ.</div>
+    </header>
+
+    <section class="card" id="intro">
+      <div class="topline"><span>ДОСЬЕ № CCF-017</span><span>10 ВОПРОСОВ</span></div>
+      <div class="intro">
+        <div class="stamp">SOLO PER LA FAMILIA</div>
+        <h2>Проверка на своего</h2>
+        <p>Перед тобой 10 вопросов. Выбирай ответ внимательно — семья всё запоминает.<br>Для вступления нужно набрать минимум 9 баллов.</p>
+        <p>Некоторые вопросы проверяют не знания, а чувство юмора и преданность легенде CCF.</p>
+        <button class="start" id="begin">Начать проверку →</button>
+      </div>
+    </section>
+
+    <section class="card hidden" id="quiz">
+      <div class="topline"><span id="counter">ВОПРОС 01 / 10</span><span>ДОСЬЕ CCF</span></div>
+      <div class="track"><div class="fill" id="progress"></div></div>
+      <h2 class="question" id="question"></h2>
+      <div class="options" id="options"></div>
+      <div class="controls">
+        <button class="back" id="back">← Назад</button>
+        <button class="next" id="next" disabled>Далее →</button>
+      </div>
+    </section>
+
+    <section class="card hidden" id="result">
+      <div class="topline"><span>ИТОГОВОЕ ДОСЬЕ</span><span>CCF • CONFIDENTIAL</span></div>
+      <div class="result">
+        <div class="stamp">РЕШЕНИЕ СОВЕТА СЕМЬИ</div>
+        <div class="score" id="score">0/10</div>
+        <h2 class="verdict" id="verdict"></h2>
+        <p id="message"></p>
+        <button class="start" id="restart">Пройти заново ↻</button>
+        <p class="fine">Это шуточный тест вымышленной семьи. Не является приглашением к преступлениям или реальному насилию.</p>
+      </div>
+    </section>
+    <footer>CHUPA CHUPS FAMILY © • LA FAMILIA PRIMA DI TUTTO</footer>
+  </main>
+
+<script>
+const questions = [
+  {q:"Готов ли ты раздобыть Чупа-чупс для боссов семьи Chupa Chups Family?",a:[
+    ["Нет",false],["Да, боссам — самое лучшее",true],["Иди нахуй (семья не одобрит)",false]]},
+  {q:"Готов ли ты материально поддерживать семью CCF?",a:[
+    ["Не получится",false],["Да, ноу проблем",true],["Чупа-чупсами только если",true]]},
+  {q:"Что нужно делать с крысами?",a:[
+    ["Отправить на вечный бан из семейного чата",true],["Лишить доступа к запасам Чупа-чупсов",true],["Устроить им допрос под лампой (понарошку)",true]]},
+  {q:"Что самое важное для CCF?",a:[
+    ["Чупа-чупсы",true],["Деньги",false],["Поддержка братьев меньших (Семён)",true]]},
+  {q:"Кто есть круче CCF?",a:[
+    ["Никто",true],["Никто",true],["Я хз, наверное никто",true]]},
+  {q:"Шесть семь, Six Seven или щест сем?",a:[
+    ["Шесть семь",false],["Six Seven",false],["Щест Сем",false]]},
+  {q:"Готов ли ты пожертвовать последним Чупа-чупсом ради CCF?",a:[
+    ["Неа",false],["Готов, босс",true],["Последний оставлю себе",false]]},
+  {q:"Я заебался, Денис, блять…",a:[
+    ["Иди",true],["На",true],["Хуй",true]]},
+  {q:"Что для тебя значит вступление в семью CCF?",a:[
+    ["Я ебу?",true],["Достигнуть высшего уважения в семье",true],["Меня заставили (НЕ НАЖИМАТЬ)",false]]},
+  {q:"Ты готов приготовить и съесть чёрный омлет с кетчупом?",a:[
+    ["Да",true],["Да",true],["Да",true]]}
+];
+let current=0;
+const answers=Array(questions.length).fill(null);
+const $=id=>document.getElementById(id);
+function showQuestion(){
+  const item=questions[current];
+  $("counter").textContent=`ВОПРОС ${String(current+1).padStart(2,"0")} / 10`;
+  $("progress").style.width=`${(current+1)*10}%`;
+  $("question").textContent=item.q;
+  $("options").innerHTML="";
+  item.a.forEach((choice,i)=>{
+    const b=document.createElement("button");
+    b.className="option"+(answers[current]===i?" selected":"");
+    b.innerHTML=`<span class="letter">${String.fromCharCode(65+i)}</span><span></span>`;
+    b.querySelector("span:last-child").textContent=choice[0];
+    b.addEventListener("click",()=>{answers[current]=i;showQuestion()});
+    $("options").appendChild(b);
+  });
+  $("back").style.visibility=current===0?"hidden":"visible";
+  $("next").textContent=current===questions.length-1?"Узнать вердикт":"Далее →";
+  $("next").disabled=answers[current]===null;
+}
+function finish(){
+  const points=answers.reduce((sum,answer,i)=>sum+(answer!==null&&questions[i].a[answer][1]?1:0),0);
+  $("quiz").classList.add("hidden");$("result").classList.remove("hidden");
+  $("score").textContent=`${points}/10`;
+  const accepted=points>=9;
+  $("verdict").textContent=accepted?"ПРИНЯТ В СЕМЬЮ":"ОТКАЗАНО";
+  $("verdict").className="verdict "+(accepted?"accepted":"rejected");
+  $("message").textContent=accepted
+    ?"Совет семьи одобрил твоё досье. Добро пожаловать в Chupa Chups Family. Не забудь главное: уважение, юмор и Чупа-чупсы."
+    :"Совет семьи пока не готов принять твоё досье. Попробуй ещё раз и докажи, что достоин звания легенды CCF.";
+}
+$("begin").onclick=()=>{$("intro").classList.add("hidden");$("quiz").classList.remove("hidden");showQuestion()};
+$("back").onclick=()=>{if(current>0){current--;showQuestion()}};
+$("next").onclick=()=>{if(current<questions.length-1){current++;showQuestion()}else finish()};
+$("restart").onclick=()=>{current=0;answers.fill(null);$("result").classList.add("hidden");$("intro").classList.remove("hidden")};
+</script>
+</body>
+</html>
